@@ -1,0 +1,13 @@
+---
+import { SITE } from "../config";
+import SocialIcons from "./SocialIcons.astro";
+const h = SITE.header;
+---
+
+<header class="masthead">
+  <a href="/" class="logo">{h.logo}</a>
+  <SocialIcons class="socials--logo" size={20} />
+  {h.taglineLines.length > 0 && (
+    <p class="masthead__tagline">{h.taglineLines[0]}</p>
+  )}
+</header>

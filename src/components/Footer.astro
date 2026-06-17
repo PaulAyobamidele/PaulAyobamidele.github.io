@@ -1,0 +1,29 @@
+---
+import { SITE } from "../config";
+import SocialIcons from "./SocialIcons.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <hr class="rule" />
+    <div class="footer__top">
+      <div>
+        <a href="/" class="footer__name">{SITE.name}</a>
+        <p class="footer__motto">{SITE.motto}</p>
+      </div>
+      <SocialIcons class="socials--footer" size={20} />
+    </div>
+    <hr class="rule" />
+    <div class="footer__inner">
+      <div>&copy; {year} {SITE.author} &middot; Set in black &amp; white</div>
+      <div class="footer__links">
+        <a class="link" href="/essays/">Essays</a>
+        <a class="link" href="/notes/">Notes</a>
+        <a class="link" href="/newsletter/">Newsletter</a>
+        <a class="link" href="/about/">About</a>
+        <a class="link" href="/rss.xml">RSS</a>
+      </div>
+    </div>
+  </div>
+</footer>

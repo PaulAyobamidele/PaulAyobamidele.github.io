@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { published } from "../../utils";
+
+const notes = await published("notes");
+function fmt(d: Date) {
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+---
+
+<Base title="Notes" description="Short posts and notes.">
+  <div class="wrap">
+    <hr class="rule--thick" />
+    <header class="pagehead" data-reveal>
+      <p class="kicker kicker--box">Off the Cuff</p>
+      <h1 class="pagehead__title">Notes</h1>
+      <p class="pagehead__sub">Shorter takes, jottings, and dispatches.</p>
+    </header>
+    <hr class="rule--double" />
+
+    {notes.length > 0 ? (
+      <div class="rows">
+        {notes.map((n) => (
+          <div class="row" data-reveal>
+            <span class="row__date">{fmt(n.data.date)}</span>
+            <div>
+              <a class="row__title" href={`/notes/${n.id}/`}>{n.data.title}</a>
+              {n.data.excerpt && <p class="row__excerpt">{n.data.excerpt}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p style="padding-block:2rem;text-align:center;">No notes yet.</p>
+    )}
+  </div>
+</Base>

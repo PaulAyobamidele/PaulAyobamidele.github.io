@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  kicker?: string;
+  title: string;
+  excerpt?: string;
+  date: Date;
+  author?: string;
+}
+const { href, kicker, title, excerpt, date, author } = Astro.props;
+const dateStr = date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<article class="card" data-reveal>
+  {kicker && <p class="card__kicker">{kicker}</p>}
+  <h3 class="card__title"><a href={href}>{title}</a></h3>
+  {excerpt && <p class="card__excerpt">{excerpt}</p>}
+  <p class="card__meta">{dateStr}{author ? ` · ${author}` : ""}</p>
+</article>

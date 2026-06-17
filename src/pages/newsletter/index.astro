@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import Signup from "../../components/Signup.astro";
+import { published } from "../../utils";
+
+const issues = await published("newsletter");
+function fmt(d: Date) {
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+---
+
+<Base title="Newsletter" description="The newsletter archive.">
+  <div class="wrap">
+    <hr class="rule--thick" />
+    <header class="pagehead" data-reveal>
+      <p class="kicker kicker--box">The Dispatch</p>
+      <h1 class="pagehead__title">Newsletter</h1>
+      <p class="pagehead__sub">A periodic letter, archived in full.</p>
+    </header>
+
+    <Signup />
+
+    <hr class="rule--double" />
+    <div class="section-head">
+      <span class="section-head__title">Back Issues</span>
+      <span class="section-head__line"></span>
+    </div>
+
+    {issues.length > 0 ? (
+      <div class="rows">
+        {issues.map((n) => (
+          <div class="row" data-reveal>
+            <span class="row__date">
+              {n.data.issue ? `No. ${n.data.issue}` : fmt(n.data.date)}
+            </span>
+            <div>
+              <a class="row__title" href={`/newsletter/${n.id}/`}>{n.data.title}</a>
+              {n.data.excerpt && <p class="row__excerpt">{n.data.excerpt}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p style="padding-block:2rem;text-align:center;">No issues published yet.</p>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import { published } from "../../utils";
+
+const essays = await published("essays");
+---
+
+<Base title="Essays" description="Long-form essays and thought pieces.">
+  <div class="wrap">
+    <hr class="rule--thick" />
+    <header class="pagehead" data-reveal>
+      <p class="kicker kicker--box">The Archive</p>
+      <h1 class="pagehead__title">Essays</h1>
+      <p class="pagehead__sub">Long-form thinking, set in type.</p>
+    </header>
+    <hr class="rule--double" />
+
+    {essays.length > 0 ? (
+      <div class="grid">
+        {essays.map((e) => (
+          <PostCard
+            href={`/essays/${e.id}/`}
+            kicker={e.data.kicker ?? "Essay"}
+            title={e.data.title}
+            excerpt={e.data.excerpt}
+            date={e.data.date}
+            author={e.data.author}
+          />
+        ))}
+      </div>
+    ) : (
+      <p style="padding-block:2rem;text-align:center;">No essays yet.</p>
+    )}
+  </div>
+</Base>

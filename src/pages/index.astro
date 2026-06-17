@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Featured from "../components/Featured.astro";
+import Support from "../components/Support.astro";
+import PostCard from "../components/PostCard.astro";
+import Signup from "../components/Signup.astro";
+import { SITE } from "../config";
+import { published } from "../utils";
+
+const essays = await published("essays");
+const notes = await published("notes");
+const sec = SITE.sections;
+
+const recentEssays = essays.slice(0, 6);
+const recentNotes = notes.slice(0, 5);
+
+function fmt(d: Date) {
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+---
+
+<Base>
+  {sec.hero && <Hero />}
+
+  {sec.about && <About />}
+
+  <div class="wrap">
+    {sec.featured && <Featured />}
+
+    {/* Recent essays */}
+    <section style="margin-top:2.5rem;">
+      <div class="section-head">
+        <span class="section-head__title">Latest Essays</span>
+        <span class="section-head__line"></span>
+        <a class="section-head__more link" href="/essays/">Full archive &rarr;</a>
+      </div>
+      {recentEssays.length > 0 ? (
+        <div class="grid">
+          {recentEssays.map((e) => (
+            <PostCard
+              href={`/essays/${e.id}/`}
+              kicker={e.data.kicker ?? "Essay"}
+              title={e.data.title}
+              excerpt={e.data.excerpt}
+              date={e.data.date}
+              author={e.data.author}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="card__excerpt">Essays will appear here as you publish. Add one in <code>src/content/essays</code> or via <a class="link" href="/admin/">/admin</a>.</p>
+      )}
+    </section>
+
+    {/* Notes */}
+    <section style="margin-top:2.5rem;">
+      <div class="section-head">
+        <span class="section-head__title">From the Notebook</span>
+        <span class="section-head__line"></span>
+        <a class="section-head__more link" href="/notes/">All notes &rarr;</a>
+      </div>
+      {recentNotes.length > 0 ? (
+        <div class="rows">
+          {recentNotes.map((n) => (
+            <div class="row" data-reveal>
+              <span class="row__date">{fmt(n.data.date)}</span>
+              <div>
+                <a class="row__title" href={`/notes/${n.id}/`}>{n.data.title}</a>
+                {n.data.excerpt && <p class="row__excerpt">{n.data.excerpt}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="card__excerpt">No notes yet.</p>
+      )}
+    </section>
+
+    {sec.newsletter && <Signup />}
+
+    {sec.support && <Support />}
+  </div>
+</Base>

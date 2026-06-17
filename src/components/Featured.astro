@@ -1,0 +1,33 @@
+---
+import { FEATURED } from "../config";
+---
+
+{
+  FEATURED.length > 0 && (
+    <section class="featured">
+      <div class="section-head">
+        <span class="section-head__title">Featured Writing</span>
+        <span class="section-head__line" />
+        <a class="section-head__more link" href="/essays/">All essays &rarr;</a>
+      </div>
+
+      <div class={`featured__grid featured__grid--${Math.min(FEATURED.length, 3)}`}>
+        {FEATURED.map((f) => (
+          <a class="feat" href={f.href} data-reveal>
+            {f.cover && (
+              <div class="feat__cover">
+                <img src={f.cover} alt={f.title} loading="lazy" />
+              </div>
+            )}
+            <div class="feat__body">
+              {f.label && <p class="feat__label">{f.label}</p>}
+              <h3 class="feat__title">{f.title}</h3>
+              {f.blurb && <p class="feat__blurb">{f.blurb}</p>}
+              <span class="feat__read">Read &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}

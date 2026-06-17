@@ -1,0 +1,27 @@
+---
+import { render } from "astro:content";
+import Post from "../../layouts/Post.astro";
+import { published, readingTime } from "../../utils";
+
+export async function getStaticPaths() {
+  const essays = await published("essays");
+  return essays.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const rt = readingTime(entry.body);
+---
+
+<Post
+  title={entry.data.title}
+  subtitle={entry.data.subtitle}
+  kicker={entry.data.kicker ?? "Essay"}
+  date={entry.data.date}
+  author={entry.data.author}
+  tags={entry.data.tags}
+  description={entry.data.excerpt}
+  readingTime={rt}
+>
+  <Content />
+</Post>

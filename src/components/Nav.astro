@@ -1,0 +1,38 @@
+---
+import { NAV } from "../config";
+
+const path = Astro.url.pathname;
+function isCurrent(href: string) {
+  if (href === "/") return path === "/";
+  return path.startsWith(href);
+}
+---
+
+<nav class="nav" aria-label="Primary">
+  <button class="nav__toggle" aria-expanded="false" aria-controls="nav-list">
+    Sections &#9662;
+  </button>
+  <div class="nav__inner" id="nav-list">
+    {
+      NAV.map((item) => (
+        <a
+          class="nav__link"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  const toggle = document.querySelector(".nav__toggle");
+  const list = document.getElementById("nav-list");
+  toggle?.addEventListener("click", () => {
+    const open = list?.getAttribute("data-open") === "true";
+    list?.setAttribute("data-open", String(!open));
+    toggle.setAttribute("aria-expanded", String(!open));
+  });
+</script>

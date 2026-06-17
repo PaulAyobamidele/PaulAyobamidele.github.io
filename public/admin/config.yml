@@ -1,0 +1,80 @@
+# ─────────────────────────────────────────────────────────────
+#  DECAP CMS CONFIG
+#  Edit the three placeholders marked CHANGE-ME below, then commit.
+# ─────────────────────────────────────────────────────────────
+
+backend:
+  name: github
+  # CHANGE-ME: "<github-username>/<github-username>.github.io"
+  repo: your-username/your-username.github.io
+  branch: main
+  # CHANGE-ME: the URL of your OAuth proxy (see README → "CMS login").
+  # For a Cloudflare Worker this looks like:
+  #   https://<worker-name>.<subdomain>.workers.dev
+  base_url: https://YOUR-OAUTH-PROXY.workers.dev
+  auth_endpoint: auth
+
+# Lets you run the CMS locally with `npm run cms` + `npm run dev`,
+# logging in without GitHub. Remove if you don't want local editing.
+local_backend: true
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Open editorial workflow = drafts become Pull Requests you can review.
+publish_mode: editorial_workflow
+
+site_url: https://your-username.github.io
+display_url: https://your-username.github.io
+logo_url: https://your-username.github.io/favicon.svg
+
+collections:
+  - name: "essays"
+    label: "Essays"
+    label_singular: "Essay"
+    folder: "src/content/essays"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+      - { label: "Kicker (small label above title)", name: "kicker", widget: "string", required: false, default: "Essay" }
+      - { label: "Publish date", name: "date", widget: "datetime" }
+      - { label: "Author", name: "author", widget: "string", required: false }
+      - { label: "Excerpt / dek", name: "excerpt", widget: "text", required: false }
+      - { label: "Cover image", name: "cover", widget: "image", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false, default: [] }
+      - { label: "Featured (lead story on front page)", name: "featured", widget: "boolean", default: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "notes"
+    label: "Notes"
+    label_singular: "Note"
+    folder: "src/content/notes"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime" }
+      - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false, default: [] }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "newsletter"
+    label: "Newsletter"
+    label_singular: "Issue"
+    folder: "src/content/newsletter"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "issue"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Issue number", name: "issue", widget: "number", required: false, value_type: "int" }
+      - { label: "Publish date", name: "date", widget: "datetime" }
+      - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }

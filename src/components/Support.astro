@@ -1,0 +1,42 @@
+---
+import { SITE } from "../config";
+const sup = SITE.support;
+const links = [
+  sup.patreon && { href: sup.patreon, label: "Patreon" },
+  sup.paypal && { href: sup.paypal, label: "PayPal" },
+  sup.kofi && { href: sup.kofi, label: "Ko-fi" },
+].filter(Boolean) as { href: string; label: string }[];
+const hasAny = links.length > 0;
+---
+
+<section class="support" data-reveal>
+  <div class="support__inner">
+    <div>
+      <p class="kicker">Support the Work</p>
+      <h2 class="support__title">Independent writing, reader-funded.</h2>
+      <p class="support__copy">
+        If these essays are worth your time, consider supporting the press. It
+        keeps the work independent and the page free of noise.
+      </p>
+    </div>
+    <div class="support__actions">
+      {hasAny ? (
+        links.map((l) => (
+          <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}
+          </a>
+        ))
+      ) : (
+        <a class="btn btn--ghost" href={`mailto:${SITE.social.email}`}>
+          Get in touch
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<!--
+  To enable Patreon/PayPal/Ko-fi buttons, set the URLs in src/config.ts → SITE.support.
+  Until then this shows a "Get in touch" button. Hide the whole section with
+  SITE.sections.support = false.
+-->

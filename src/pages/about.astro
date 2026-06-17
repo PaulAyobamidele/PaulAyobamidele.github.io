@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+---
+
+<Base title="About" description={`About ${SITE.author}`}>
+  <article class="article wrap">
+    <header class="article__head" data-reveal>
+      <p class="article__kicker kicker kicker--box">Colophon</p>
+      <h1 class="article__title">About</h1>
+      <p class="article__sub">Who writes here, and why.</p>
+    </header>
+
+    <hr class="rule--double" style="margin:1.6rem auto;max-width:720px;" />
+
+    <div class="prose">
+      <p>
+        {SITE.name} is the personal record of {SITE.author} — a place for
+        long-form essays, short notes, and a periodic newsletter. The aim is
+        simple: to think clearly in public, and to put ideas worth keeping into
+        print.
+      </p>
+      <p>
+        This page is yours to rewrite. Tell readers who you are, what you stand
+        for, and what they can expect to find here. Edit it in
+        <code>src/pages/about.astro</code>, or move this copy into the CMS if you
+        prefer to manage it there.
+      </p>
+      <h2>Get in touch</h2>
+      <p>
+        The fastest way to reach me is by
+        <a class="link" href={`mailto:${SITE.social.email}`}>email</a>.
+        {SITE.social.github && (
+          <>
+            {" "}You can also find my work on
+            <a class="link" href={SITE.social.github}>GitHub</a>.
+          </>
+        )}
+      </p>
+    </div>
+  </article>
+</Base>

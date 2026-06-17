@@ -1,0 +1,46 @@
+---
+import { SITE } from "../config";
+import SocialIcons from "./SocialIcons.astro";
+
+const h = SITE.hero;
+const initials = h.name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .filter(Boolean)
+  .slice(0, 2)
+  .join("")
+  .toUpperCase();
+---
+
+<section class="hero" data-reveal>
+  <div class="hero__media">
+    <div class="hero__frame">
+      <!-- If the image is missing, JS reveals the monogram fallback. -->
+      <img
+        class="hero__img"
+        src={h.image}
+        alt={h.name}
+        width="520"
+        height="620"
+        loading="eager"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      <div class="hero__monogram" aria-hidden="true">{initials}</div>
+    </div>
+  </div>
+
+  <div class="hero__body">
+    <p class="kicker kicker--box">{SITE.city} &middot; Est. {SITE.established}</p>
+    <h1 class="hero__name">{h.name}</h1>
+    <p class="hero__headline">{h.headline}</p>
+    <p class="hero__bio">{h.bio}</p>
+
+    <div class="hero__actions">
+      {h.ctas.map((c) => (
+        <a class={`btn ${c.primary ? "" : "btn--ghost"}`} href={c.href}>{c.label}</a>
+      ))}
+    </div>
+
+    <SocialIcons class="socials--hero" size={22} />
+  </div>
+</section>

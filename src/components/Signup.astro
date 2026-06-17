@@ -1,0 +1,27 @@
+---
+// Newsletter signup. Replace the form `action` with your provider's endpoint
+// (Buttondown, Mailchimp, ConvertKit, Formspree, etc.). Left as a no-op so the
+// markup is ready the moment you have a list.
+const action = ""; // e.g. "https://buttondown.email/api/emails/embed-subscribe/<you>"
+---
+
+<section class="signup wrap" data-reveal>
+  <div class="signup__inner">
+    <p class="signup__eyebrow">The Dispatch</p>
+    <h2 class="signup__title">Subscribe to the newsletter</h2>
+    <p class="signup__copy">
+      A periodic letter — essays, notes, and things worth your attention. No
+      noise, no spam. Unsubscribe anytime.
+    </p>
+    <form
+      class="signup__form"
+      method="post"
+      action={action}
+      target="_blank"
+      onsubmit={action ? undefined : "alert('Connect a newsletter provider in src/components/Signup.astro'); return false;"}
+    >
+      <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" />
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
